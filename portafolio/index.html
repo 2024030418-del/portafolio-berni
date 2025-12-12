@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Desarrollador Web Full Stack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Secciones */
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 15%;
+            border-radius: 2px;
+        }
+
+        /* Proyectos */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border: 1px solid var(--light-gray);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .project-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-header .tech {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-description {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+
+        .features {
+            margin-bottom: 1.5rem;
+        }
+
+        .features h4 {
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .features ul {
+            list-style-position: inside;
+            color: var(--gray);
+        }
+
+        .features li {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Habilidades */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-category h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list li i {
+            color: var(--primary);
+        }
+
+        /* Código Preview */
+        .code-preview {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .code-keyword {
+            color: #60a5fa;
+        }
+
+        .code-string {
+            color: #34d399;
+        }
+
+        .code-comment {
+            color: #94a3b8;
+        }
+
+        .code-function {
+            color: #fbbf24;
+        }
+
+        /* GitLab Links */
+        .gitlab-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #fc6d26;
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .gitlab-link:hover {
+            background-color: #e24329;
+            transform: translateY(-2px);
+        }
+
+        /* Contacto */
+        .contact-info {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 120px 0 80px;
+            }
+
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .project-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-code"></i> 
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#habilidades">Habilidades</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <h1>Hola, soy <span class="highlight">Bernardo Alapizco</span></h1>
+                <p class="subtitle">Desarrollador Web Full Stack & Programador en C++</p>
+                <p>Creo aplicaciones web modernas y soluciones de software eficientes con código limpio y buenas prácticas. Especializado en desarrollo backend y lógica de programación.</p>
+                <div style="margin-top: 2rem;">
+                    <a href="#proyectos" class="btn">Ver mis proyectos</a>
+                    <a href="#contacto" class="btn btn-outline">Contactar</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="fotomia.png" alt="Foto profesional">
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos">
+        <div class="container">
+            <h2 class="section-title">Mis Proyectos Destacados</h2>
+            
+            <!-- Proyecto 1: Sistema de Gestión de Arreglos en C++ -->
+            <div class="projects-container">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Sistema de Gestión de Arreglos en C++</h3>
+                        <div class="tech">C++ • Structs • File I/O • Algoritmos</div>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            Aplicación de consola que gestiona arreglos con múltiples operaciones: llenado aleatorio, búsqueda, ordenamiento y persistencia en archivos. Implementa estructuras de datos y algoritmos fundamentales.
+                        </p>
+                        
+                        <div class="features">
+                            <h4>Funcionalidades principales:</h4>
+                            <ul>
+                                <li>Menú interactivo con 8 opciones de operación</li>
+                                <li>Generación de valores aleatorios</li>
+                                <li>Búsqueda lineal de elementos</li>
+                                <li>Ordenamiento ascendente/descendente</li>
+                                <li>Guardado y lectura desde archivos .txt</li>
+                                <li>Uso de structs para organización del código</li>
+                            </ul>
+                        </div>
+
+                        <div class="code-preview">
+                            <span class="code-keyword">struct</span> Arreglo {<br>
+                            &nbsp;&nbsp;<span class="code-keyword">int</span> numeros[<span class="code-string">10</span>];<br>
+                            &nbsp;&nbsp;<span class="code-keyword">int</span> size = <span class="code-string">10</span>;<br><br>
+                            &nbsp;&nbsp;<span class="code-keyword">void</span> <span class="code-function">llenarAleatorio</span>();<br>
+                            &nbsp;&nbsp;<span class="code-keyword">void</span> <span class="code-function">mostrar</span>();<br>
+                            &nbsp;&nbsp;<span class="code-keyword">int</span> <span class="code-function">buscar</span>(<span class="code-keyword">int</span> valor);<br>
+                            &nbsp;&nbsp;<span class="code-keyword">void</span> <span class="code-function">ordenar</span>(<span class="code-keyword">int</span> asc_desc);<br>
+                            }<span class="code-comment">;</span>
+                        </div>
+
+                        <div class="project-links">
+                            <a href="https://gitlab.com/bernardo_alapizco/array-struct" class="gitlab-link" target="_blank">
+                                <i class="fab fa-gitlab"></i> Ver en GitLab
+                            </a>
+                            <a href="#contacto" class="btn">Solicitar Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2: Sistema de Cotización de Autos -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Sistema de Cotización de Autos en C++</h3>
+                        <div class="tech">C++ • OOP • Cálculos Financieros • Structs</div>
+                    </div>
+                    <div class="project-content">
+                        <p class="project-description">
+                            Sistema de cálculo financiero para cotizaciones de automóviles. Calcula pagos iniciales, montos a financiar y cuotas mensuales basados en diferentes plazos y porcentajes.
+                        </p>
+                        
+                        <div class="features">
+                            <h4>Características técnicas:</h4>
+                            <ul>
+                                <li>Estructura de datos para cotizaciones</li>
+                                <li>Cálculos automáticos de pagos</li>
+                                <li>Interfaz de consola amigable</li>
+                                <li>Validación de plazos (12-60 meses)</li>
+                                <li>Métodos integrados en la estructura</li>
+                                <li>Manejo de entrada/salida de datos</li>
+                            </ul>
+                        </div>
+
+                        <div class="code-preview">
+                            <span class="code-keyword">float</span> <span class="code-function">calcularPagoInicial</span>() {<br>
+                            &nbsp;&nbsp;<span class="code-keyword">return</span> (porcPagoInicial / <span class="code-string">100</span>) * precioAuto;<br>
+                            }<br><br>
+                            <span class="code-keyword">float</span> <span class="code-function">totalFinanciar</span>() {<br>
+                            &nbsp;&nbsp;<span class="code-keyword">return</span> precioAuto - <span class="code-function">calcularPagoInicial</span>();<br>
+                            }<br><br>
+                            <span class="code-keyword">float</span> <span class="code-function">calcularPagoMensual</span>() {<br>
+                            &nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-function">totalFinanciar</span>() / plazo;<br>
+                            }
+                        </div>
+
+                        <div class="project-links">
+                            <a href="https://gitlab.com/bernardo_alapizco-2-3/funciones-y-struct" class="gitlab-link" target="_blank">
+                                <i class="fab fa-gitlab"></i> Ver en GitLab
+                            </a>
+                            <a href="#contacto" class="btn">Solicitar Cotización</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" style="background-color: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">Habilidades Técnicas</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Lenguajes de Programación</h3>
+                    <ul class="skill-list">
+                        <li><i class="fab fa-cuttlefish"></i> C++ (intermedio)</li>
+                        <li><i class="fab fa-js"></i> JavaScript (ES6+)</li>
+                        <li><i class="fab fa-python"></i> Python (Intermedio)</li>
+                        <li><i class="fas fa-database"></i> SQL</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-laptop-code"></i> Desarrollo Web</h3>
+                    <ul class="skill-list">
+                        <li><i class="fab fa-html5"></i> HTML5 & CSS3</li>
+                        <li><i class="fab fa-js-square"></i> JavaScript</li>
+                        <li><i class="fab fa-react"></i> React (En aprendizaje)</li>
+                        <li><i class="fas fa-server"></i> APIs REST</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Herramientas & Tecnologías</h3>
+                    <ul class="skill-list">
+                        <li><i class="fab fa-git-alt"></i> Git & GitLab</li>
+                        <li><i class="fas fa-terminal"></i> Terminal Linux</li>
+                        <li><i class="fas fa-database"></i> MySQL / PostgreSQL</li>
+                        <li><i class="fas fa-cube"></i> Estructuras de Datos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-info">
+                <p>¿Buscas un desarrollador para tu próximo proyecto?</p>
+                <p>Especializado en lógica de programación, algoritmos y desarrollo backend.</p>
+            </div>
+            <div class="contact-links">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>bernardoalapizco79@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-gitlab"></i>
+                    <span>gitlab.com/bernardo_alapizco</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>México</span>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="mailto:bernardo.alapizco@ejemplo.com" class="btn" style="padding: 15px 40px;">
+                    <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Bernardo Alapizco. Portafolio desarrollado con HTML, CSS y JavaScript.</p>
+            <p>Desarrollador Web Full Stack & Programador en C++</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                <i class="fab fa-gitlab"></i> Repositorios disponibles en GitLab
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Cerrar menú al hacer clic en enlace (móvil)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 992) {
+                    document.querySelector('.nav-links').style.display = 'none';
+                }
+            });
+        });
+
+        // Validación básica de formulario (si se agrega)
+        console.log('Portafolio cargado correctamente. Proyectos C++ integrados con éxito.');
+    </script>
+</body>
+</html>
